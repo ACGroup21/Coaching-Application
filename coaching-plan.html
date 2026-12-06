@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the house style of the reference eligibility checker, applied to classroom coaching.
+   IDEA: a guided journey: agreement → observation → cycles → review, with the plan's result always in view.
+   PICTURE: the sticky results column: focus question as the verdict, confidence readout and term chart.
+   COLOUR and TYPE: black header, plum #003B80 for done, orange #D16300 for now; Jost, uppercase tracked step labels.
+   LAYOUT: header, sticky journey bar, form column (440px) beside a sticky results column; one column below 1000px. */
+:root{--plum:#003B80;--pink:#D16300;--pink-deep:#BA5B07;--blush:#F6E9E6;--ink:#000;--text:#3B3935;--muted:#6E6A64;--line:#E4DCD9;--card:#fff;--field:#fff;--field-line:#CFC6C2;--btn-bg:#000;--btn-fg:#fff;--seg-on-bg:#000;--seg-on-fg:#fff;--ok:#1F7A4D;--ok-bg:#E8F4EC;--ok-line:#B9DCC6;--warn:#A35F00;--warn-bg:#FBF1E1;--warn-line:#EBCF9F;--info:#6B655F;--bg-a:#F4F5FD;--bg-b:#F9F9F9;--bg-c:#EAF1FB;--o1:#F6DEB6;--o2:#B3D5F8;--o3:#F9D7C9;--orb-op:.42;--mil-bg:#F3F7FF;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ls:normal;--ws:normal;--lh:1.5;--font:Jost,"Futura PT",Futura,system-ui,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--plum:#70B5FF;--ink:#EFF2F8;--text:#DCD4D8;--muted:#A99FA5;--line:#3A3237;--pink-deep:#FFBC76;--blush:#142734;--card:#1E181C;--field:#272025;--field-line:#4C4249;--btn-bg:#EFF2F8;--btn-fg:#141013;--seg-on-bg:var(--pink);--seg-on-fg:#fff;--ok:#62D69E;--ok-bg:#15291F;--ok-line:#2B5641;--warn:#F2B661;--warn-bg:#2D2313;--warn-line:#5E4721;--info:#8E858A;--bg-a:#0C1519;--bg-b:#0C1214;--bg-c:#0D191F;--o1:#002F60;--o2:#0D3443;--o3:#5A2A2A;--orb-op:.30;--mil-bg:#111F2B;color-scheme:dark}
+:root.spacing{--ls:.035em;--ws:.16em;--lh:1.75}
+:root[data-font=lexend]{--font:"Lexend",system-ui,sans-serif}:root[data-font=atkinson]{--font:"Atkinson Hyperlegible",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font-family:var(--font);color:var(--text);font-size:16px;line-height:var(--lh);letter-spacing:var(--ls);word-spacing:var(--ws);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;word-spacing:inherit}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<style>
+.skip{position:fixed;left:12px;top:-64px;z-index:300;background:#000;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,var(--bg-a) 0%,var(--bg-b) 45%,var(--bg-c) 100%)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--orb-op)}
+.bgfx .b1{width:42vmax;height:42vmax;background:var(--o1);left:-12vmax;top:4vmax;animation:bg1 26s ease-in-out infinite alternate}
+.bgfx .b2{width:36vmax;height:36vmax;background:var(--o2);right:-10vmax;top:-8vmax;animation:bg2 31s ease-in-out infinite alternate}
+.bgfx .b3{width:30vmax;height:30vmax;background:var(--o3);left:30%;bottom:-14vmax;animation:bg1 23s ease-in-out infinite alternate-reverse}
+@keyframes bg1{to{transform:translate(14vmax,10vmax) scale(1.15)}}@keyframes bg2{to{transform:translate(-12vmax,14vmax) scale(.9)}}
+header{background:#000;color:#fff;padding:18px 24px 14px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #2a2a2a;position:relative;z-index:40}
+header .word{font-family:Jost,Futura,system-ui,sans-serif;font-size:22px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+header .app{font-family:Jost,Futura,system-ui,sans-serif;font-size:13px;line-height:1;letter-spacing:.22em;text-transform:uppercase;color:#FFC78C;border-left:1px solid #444;padding:4px 0 4px 18px;white-space:nowrap}
+header .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.dbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid #555;background:#111;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;min-height:36px;font-family:Jost,Futura,system-ui,sans-serif;letter-spacing:.02em}
+.dbtn:hover{border-color:var(--pink)}.dbtn b{font-weight:700}
+.dpanel{position:absolute;right:24px;top:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:18px;z-index:60}
+.dpanel h4{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.dpanel .grp+.grp{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dpanel .close{position:absolute;top:8px;right:8px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);width:36px;height:36px}
+.fontgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fontgrid button{border:1px solid var(--field-line);background:var(--field);color:var(--ink);border-radius:6px;padding:9px 10px;text-align:left;cursor:pointer;font-size:14px;line-height:1.25}
+.fontgrid button[aria-pressed=true]{border-color:var(--pink);background:var(--blush);box-shadow:inset 0 0 0 1px var(--pink)}
+@media(max-width:700px){header{padding:14px;gap:10px}header .word{font-size:18px}header .app{font-size:10px;letter-spacing:.14em;padding-left:10px}header .app .long{display:none}.dbtn .lbl{display:none}}
+@media(max-width:420px){header .app{display:none}}
+</style>
+<header>
+  <span class="word">Coaching Plan</span>
+  <span class="app">Teaching <span class="long">and learning</span></span>
+  <div class="right">
+    <button class="dbtn" id="dispBtn" aria-expanded="false" aria-controls="dpanel"><b>Aa</b><span class="lbl">Display</span></button>
+  </div>
+  <div class="dpanel" id="dpanel" hidden role="dialog" aria-label="Display settings">
+    <button class="close" id="dClose" aria-label="Close display settings">×</button>
+    <div class="grp"><h4>Theme</h4><div class="seg" id="thSeg"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div>
+    <div class="grp"><h4>Reading font</h4><div class="fontgrid" id="fontGrid"><button data-font="">Jost<br><small>default</small></button><button data-font="lexend" style="font-family:Lexend">Lexend</button><button data-font="atkinson" style="font-family:'Atkinson Hyperlegible'">Atkinson</button></div></div>
+    <div class="grp"><label class="tick"><input type="checkbox" id="spacing">Easier-read spacing</label></div>
+  </div>
+</header>
+
+<style>
+.journey{position:sticky;top:0;z-index:35;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.journey ol{max-width:1320px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.journey li{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.journey li+li::before{content:"";width:28px;height:2px;background:var(--line);border-radius:1px;margin-right:6px}
+.journey li.done+li::before{background:var(--plum)}
+.journey a{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:500;border:1px solid transparent;white-space:nowrap}
+.journey a:hover{color:var(--ink);background:var(--blush)}
+.journey .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--field-line);font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted);background:var(--field)}
+.journey li.done .n{background:var(--plum);border-color:var(--plum);color:#fff}
+:root[data-theme=dark] .journey li.done .n{color:#141013}
+.journey li.done a{color:var(--ink)}
+.journey li.current a{color:var(--ink);border-color:var(--pink);background:var(--blush);font-weight:600}
+.journey li.current .n{border-color:var(--pink);color:var(--pink-deep)}
+.journey li.current.done .n{background:var(--pink);border-color:var(--pink);color:#fff}
+.journey .s{font-size:11.5px;font-family:var(--mono);color:var(--text)}
+</style>
+<nav class="journey" aria-label="Plan steps"><ol id="journey"></ol></nav>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
+@media(min-width:1001px){section.results{position:sticky;top:72px;max-height:calc(100vh - 84px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px;scroll-margin-top:72px}.card+.card{margin-top:16px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.step b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#BA5B07;color:#fff;font-size:12px;letter-spacing:0;flex:none}
+.lead{margin:0 0 16px;font-size:15px;color:var(--muted)}
+h3{margin:18px 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600}
+label.f{display:block;margin-bottom:14px}label.f>span{display:block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:5px}
+label.f small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--field-line);border-radius:4px;background:var(--field);color:var(--ink);font-size:16px;min-height:46px}
+textarea{min-height:78px;resize:vertical;line-height:1.45}
+input:hover,select:hover,textarea:hover{border-color:var(--ink)}
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0;padding-top:0}
+.q p{margin:0 0 8px;font-size:15.5px;color:var(--ink);font-weight:500}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--field-line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--field);color:var(--ink);padding:7px 16px;cursor:pointer;font-size:14px;font-weight:500;min-height:40px;min-width:44px}
+.seg button+button{border-left:1px solid var(--field-line)}
+.seg button[aria-pressed=true]{background:var(--seg-on-bg);color:var(--seg-on-fg)}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:15px;cursor:pointer;color:var(--ink)}
+.tick input{margin-top:4px;accent-color:var(--pink);width:18px;height:18px;flex:none}
+.btn{border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg);border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:500;letter-spacing:.04em;min-height:44px}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--field-line)}.btn.sm{padding:6px 14px;font-size:14px;min-height:36px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rows .r{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr)) 40px;gap:8px;margin-bottom:8px}
+.rows .r textarea{min-height:66px;font-size:15px}
+.rows .x{border:1px solid var(--field-line);background:var(--field);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px;color:var(--muted)}
+.rows .hd{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr)) 40px;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+@media(max-width:600px){.rows .r{grid-template-columns:minmax(0,1fr) 40px}.rows .r textarea{grid-column:1}.rows .x{grid-column:2;grid-row:1}.rows .hd{display:none}}
+.prompts{margin:0 0 12px;padding:10px 12px 10px 30px;background:var(--mil-bg);border:1px solid var(--line);border-radius:4px;font-size:14.5px;color:var(--text)}
+details.fold{margin:0 0 14px;border:1px solid var(--line);border-radius:4px;background:var(--mil-bg)}
+details.fold summary{cursor:pointer;padding:9px 12px;font-size:14px;font-weight:600;color:var(--pink-deep);list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"+";display:inline-block;width:16px;font-weight:700}details.fold[open] summary::before{content:"–"}
+details.fold>div{padding:0 12px 12px}
+.cyhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lnk{border:0;background:none;padding:4px 2px;color:var(--pink-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+</style>
+<main>
+<section id="form" aria-label="Coaching plan form"><div id="view"></div></section>
+
+<style>
+.verdict{border-radius:4px;padding:22px 24px;border:1px solid;display:grid;gap:6px;color:var(--text);background:var(--card)}
+.verdict.r-ok{background:var(--ok-bg);border-color:var(--ok-line)}.verdict.r-warn{background:var(--warn-bg);border-color:var(--warn-line)}.verdict.r-info{border-color:var(--line)}
+.verdict .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.verdict.r-ok .k{color:var(--ok)}.verdict.r-warn .k{color:var(--warn)}.verdict.r-info .k{color:var(--info)}
+.verdict h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.15;color:var(--ink);font-weight:600;text-wrap:balance}
+.verdict p{margin:0;font-size:16px}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.big{font-size:56px;line-height:1;font-weight:600;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.big small{font-size:20px;color:var(--muted);font-weight:500}
+.fig{position:relative;height:170px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tablewrap{overflow-x:auto}
+table.money{width:100%;border-collapse:collapse;font-size:15px}
+table.money th,table.money td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.money thead th{border-top:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+table.money td.n{font-family:var(--mono);font-size:14.5px;color:var(--ink);text-align:right}
+.means{list-style:none;margin:0;padding:0}
+.means li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);align-items:start}
+.means li:first-child{border-top:0;padding-top:2px}
+.ico{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;margin-top:2px}
+.i-ok{background:var(--ok)}.i-now{background:var(--pink)}.i-no{background:var(--info)}
+:root[data-theme=dark] .ico{color:#141013}
+.sample{font-size:13px;color:var(--muted);margin:10px 0 0}
+</style>
+<section class="results" aria-label="Plan summary" aria-live="polite">
+  <div class="verdict r-info" id="verdict"><div class="k" id="vK">Agreed focus</div><h2 id="vH"></h2><p id="vP"></p></div>
+  <div class="card"><h3 style="margin-top:0">Teacher confidence</h3>
+    <div class="readout"><div class="big" id="confNum">–<small>/5</small></div><div><div class="fig" id="chart"><svg role="img" aria-label="Confidence and ownership by cycle"></svg></div>
+    <div class="key"><span><i style="background:var(--pink)"></i>Confidence in the focus</span><span><i style="background:var(--plum)"></i>Conversation felt shared</span></div></div></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Where the plan is</h3><ul class="means" id="where"></ul></div>
+  <div class="card"><h3 style="margin-top:0">Term tracker</h3><div class="tablewrap"><table class="money"><thead><tr><th>Cycle</th><th>Date</th><th>What was tried</th><th>Next step</th><th style="text-align:right">Conf.</th></tr></thead><tbody id="tracker"></tbody></table></div></div>
+  <div class="card"><h3 style="margin-top:0">Plans</h3>
+    <label class="f"><span>Open plan</span><select id="planSel"></select></label>
+    <div class="acts"><button class="btn" id="newPlan">New plan</button><button class="btn ghost" id="copyTxt">Copy as text</button><button class="btn ghost" id="backup">Backup</button></div>
+    <p class="sample" id="sampleNote" hidden>This is a sample plan, for illustration. Use “New plan” to start your own.</p>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{width:min(600px,calc(100vw - 32px));border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.3);padding:20px}
+dialog::backdrop{background:rgba(20,16,19,.6)}
+dialog h2{margin:0 0 6px;font-size:20px;color:var(--ink)}
+dialog textarea{min-height:220px;font:13px/1.4 var(--mono)}
+.msg{font-size:14px;color:var(--muted);min-height:1.4em;margin-top:8px}
+footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;font-size:13px;color:var(--muted)}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT"></h2><p id="dlgP" class="lead"></p>
+  <textarea id="dlgTxt" aria-label="Text"></textarea>
+  <div class="acts"><button class="btn" id="dlgCopy">Copy</button><button class="btn ghost" id="dlgImport" hidden>Import this backup</button><button class="btn ghost" id="dlgClose">Close</button></div>
+  <div class="msg" id="dlgMsg" role="status"></div>
+</dialog>
+<footer>Saved only in this browser on this device, so coaching records stay with the person using it. Use Backup to move a plan to another device. Approach based on Lofthouse, Leat and Towler (2010), <i>Coaching for Teaching and Learning</i>.</footer>
+
+<script>
+{
+const root=document.documentElement,hostTheme=root.getAttribute('data-theme');
+const DK='coachingDisplay.v1';let D={th:'auto',font:'',sp:false};try{Object.assign(D,JSON.parse(localStorage.getItem(DK))||{})}catch(e){}
+function applyDisp(){let t=D.th;if(t==='auto')t=hostTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ root.setAttribute('data-theme',t);if(D.font)root.setAttribute('data-font',D.font);else root.removeAttribute('data-font');root.classList.toggle('spacing',!!D.sp);
+ document.querySelectorAll('#thSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===D.th));
+ document.querySelectorAll('#fontGrid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.font===D.font));
+ document.getElementById('spacing').checked=!!D.sp;try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){};if(typeof chart==='function')chart()}
+const dp=document.getElementById('dpanel'),db=document.getElementById('dispBtn');
+const dshow=v=>{dp.hidden=!v;db.setAttribute('aria-expanded',v)};
+db.addEventListener('click',()=>dshow(dp.hidden));document.getElementById('dClose').addEventListener('click',()=>dshow(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dshow(false)});
+document.getElementById('thSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.th=b.dataset.th;applyDisp()}});
+document.getElementById('fontGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.font=b.dataset.font;applyDisp()}});
+document.getElementById('spacing').addEventListener('change',e=>{D.sp=e.target.checked;applyDisp()});
+
+const KEY='coachingPlans.v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const ukDate=s=>s?s.split('-').reverse().join('/'):'';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const blankCycle=()=>({date:'',sr:['','',3,'',''],pre:'',tried:'',ev:[false,false,false,false,false],evnotes:'',voice:'',post:['','','',''],check:[false,false,false,false],level:'',ec:[3,'','','']});
+const blankPlan=n=>({id:uid(),name:n||'New plan',sample:false,a:{teacher:'',coach:'',cls:'',cycles:'3',pm:'No',video:'No',share:''},
+ obs:{lesson:'',date:today(),intent:'',evidence:[{m:'',a:'',p:''}],strengths:[{s:'',e:''}],focus:'',why:'',see:''},cycles:[blankCycle()],review:['','','','']});
+const sample=()=>{const p=blankPlan('Sample: Poplars story lesson');p.sample=true;
+ Object.assign(p.a,{teacher:'Class teacher, Poplars',coach:'Assistant Headteacher',cls:'Poplars, UKS2 Branches',cycles:'3',pm:'No',video:'Yes',share:'Staff briefing, if the teacher agrees'});
+ Object.assign(p.obs,{lesson:'Shared story: key events',intent:'Pupils show who did something in the story',
+  evidence:[{m:'Repeated phrase',a:'Adult models the phrase with gesture each time',p:'Most pupils join in with the action'},{m:'Sequencing',a:'Teacher asks the group to order two pictures',p:'7 of 12 choose a picture; 5 watch without a way to respond'}],
+  strengths:[{s:'Consistent modelling of the repeated phrase',e:'Pupils anticipate it and join in with the gesture'}],
+  focus:'How can I give every pupil a way to show the order of events, not just the confident ones?',why:'Five pupils are missing the chance to show what they know',see:'Every pupil makes a choice at the sequencing moment'});
+ Object.assign(p.cycles[0],{date:today(),sr:['Put two events in order','Choice board, AAC, prop',2,'The pupil who did not respond last time','Who responds at the sequencing moment'],
+  pre:'Support staff sit beside pupils who did not respond',tried:'Two-picture choice board, adults repositioned',ev:[true,true,true,false,true],evnotes:'11 of 12 made a choice; 2 seemed to choose at random',
+  post:['11 of 12 pupils chose a picture','Four more pupils responded; not yet clear that all understood','Two chose at random: how do we know they understood?','Act out the event with a prop first, then choose'],check:[true,true,true,true],level:'3',ec:[4,'Real evidence: the choice board record','Yes: the random-choice question','More time to watch the clip together']});
+ return p};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.plans)||!S.plans.length)S={cur:null,plans:[sample()]};
+if(!S.plans.find(p=>p.id===S.cur))S.cur=S.plans[0].id;
+const P=()=>S.plans.find(p=>p.id===S.cur);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const getp=(o,path)=>path.split('.').reduce((x,k)=>x==null?x:x[k],o);
+const setp=(o,path,v)=>{const ks=path.split('.');const last=ks.pop();ks.reduce((x,k)=>x[k],o)[last]=v};
+const $=id=>document.getElementById(id);
+const steps=[['agreement','Agreement'],['observation','Observation and focus'],['cycles','Cycles'],['review','Review']];
+const route=()=>{const h=location.hash.slice(1);return steps.some(s=>s[0]===h)?h:'agreement'};
+const status=p=>({agreement:!!(p.a.teacher&&p.a.coach),observation:!!p.obs.focus,cycles:p.cycles.some(c=>c.post[3]),review:p.review.some(Boolean)});
+
+const fld=(path,label,type='text',opts,help)=>{const v=getp(P(),path);const h=help?`<small>${help}</small>`:'';
+ if(type==='area')return `<label class="f"><span>${label}</span><textarea data-k="${path}">${esc(v)}</textarea>${h}</label>`;
+ if(type==='select')return `<label class="f"><span>${label}</span><select data-k="${path}">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>${h}</label>`;
+ return `<label class="f"><span>${label}</span><input type="${type}" data-k="${path}" value="${esc(v)}">${h}</label>`};
+const seg=(path,label,opts)=>{const v=getp(P(),path);return `<div class="q"><p id="l-${path.replace(/\./g,'-')}">${label}</p><div class="seg" role="group" aria-labelledby="l-${path.replace(/\./g,'-')}">${opts.map(o=>`<button type="button" data-seg="${path}" data-v="${esc(o)}" aria-pressed="${String(o)===String(v)}">${esc(o)}</button>`).join('')}</div></div>`};
+const chk=(path,label)=>`<label class="tick"><input type="checkbox" data-k="${path}" data-bool="1" ${getp(P(),path)?'checked':''}>${label}</label>`;
+const ta=(path,ph)=>`<textarea data-k="${path}" aria-label="${esc(ph)}" placeholder="${esc(ph)}">${esc(getp(P(),path))}</textarea>`;
+const head=(n,t,lead)=>`<div class="step"><b>${n}</b>${t}</div><p class="lead">${lead}</p>`;
+
+function vAgreement(){return `<div class="card">${head(1,'Coaching agreement','Agree these terms in the first meeting, before you set a focus.')}
+ ${fld('name','Plan name')}${fld('a.teacher','Teacher (coachee)')}${fld('a.coach','Coach')}${fld('a.cls','Class and pathway','text',null,'For example: Firs, KS1 Branches')}
+ ${seg('a.cycles','Number of cycles this term',['2','3','4','5','6'])}
+ ${seg('a.pm','Teacher chooses to link coaching to performance management',['No','Yes'])}
+ ${seg('a.video','Consent to use video (school policy and pupil permissions followed)',['No','Yes'])}
+ <div style="height:12px"></div>${fld('a.share','How good practice may be shared, if the teacher agrees','area')}
+ <details class="fold"><summary>Confidentiality</summary><div>Coaching conversations stay between coach and teacher unless both agree to share them. Records belong to the teacher. Safeguarding concerns are always reported through the school's procedures.</div></details>
+ <div class="acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#observation">Continue to observation</a></div></div>`}
+
+function vObs(){const p=P();return `<div class="card">${head(2,'Observation record','Record what you saw as evidence. Keep interpretation for the focus.')}
+ ${fld('obs.lesson','Lesson')}${fld('obs.date','Date','date')}${fld('obs.intent','Learning intention')}
+ <h3>Evidence observed</h3><div class="rows" style="--c:3"><div class="hd"><span>Moment</span><span>What adults did</span><span>What pupils did</span><span></span></div>
+ ${p.obs.evidence.map((r,i)=>`<div class="r">${ta(`obs.evidence.${i}.m`,'Moment')}${ta(`obs.evidence.${i}.a`,'What adults did')}${ta(`obs.evidence.${i}.p`,'What pupils did: action, symbol, AAC, speech')}<button class="x" data-del="obs.evidence.${i}" aria-label="Remove row">×</button></div>`).join('')}</div>
+ <button class="btn ghost sm" data-add="evidence">Add evidence row</button>
+ <h3>Strengths</h3><div class="rows" style="--c:2"><div class="hd"><span>Strength</span><span>Impact on pupil learning</span><span></span></div>
+ ${p.obs.strengths.map((r,i)=>`<div class="r">${ta(`obs.strengths.${i}.s`,'Strength')}${ta(`obs.strengths.${i}.e`,'Impact on pupil learning')}<button class="x" data-del="obs.strengths.${i}" aria-label="Remove row">×</button></div>`).join('')}</div>
+ <button class="btn ghost sm" data-add="strength">Add strength</button></div>
+ <div class="card">${head(3,'Agreed focus','One focus, written as a question in the teacher’s own words.')}
+ ${fld('obs.focus','Focus question','area',null,'For example: How can I give every pupil a way to show the order of events?')}${fld('obs.why','Why this matters for these pupils','area')}${fld('obs.see','What pupils will be seen doing if it works','area')}
+ <div class="acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#cycles">Continue to cycles</a></div></div>`}
+
+const SR=['What do I want pupils to be able to show by the end of the lesson?','How will each pupil be able to show it (action, symbol, AAC, speech, writing)?','','Which pupil am I most curious or unsure about, and why?','What would I like my coach to watch for?'];
+const EV=['Coach observation notes, on the focus only','Short video clip of the key moment','Pupil responses: choices, symbols, AAC logs, work','Pupil voice check: a symbol or picture choice','Teacher reflection straight after the lesson'];
+const POST=[['Evidence','What did pupils do? Use the clip or the work.'],['Impact','Who showed the learning, and who did not yet?'],['Challenge','What differed from what we expected, and why?'],['Next action','What will you try next, and what will we look for?']];
+const CHK=['The teacher started at least one new thread of the conversation','We used evidence rather than recall','I challenged at least once','We left with an action for the next lesson'];
+const LV=[['','Not recorded'],['1','1. Emerging: teacher recounts the lesson from memory'],['2','2. Developing: decisions linked to pupil responses'],['3','3. Refining: evidence used, assumptions challenged'],['4','4. Co-constructive: ideas built together']];
+function vCycles(){const p=P();return p.cycles.map((c,i)=>{const b=`cycles.${i}`;return `<div class="card" id="cy${i}">
+ <div class="cyhead"><div class="step"><b>${i+1}</b>Cycle ${i+1}</div>${p.cycles.length>1?`<button class="lnk" data-delcycle="${i}">Remove</button>`:''}</div>
+ ${fld(b+'.date','Lesson date','date')}
+ <h3>Teacher self-reflection</h3><p class="lead">The teacher completes this before the pre-lesson meeting and keeps it.</p>
+ ${fld(b+'.sr.0',SR[0],'area')}${fld(b+'.sr.1',SR[1],'area')}${seg(b+'.sr.2','How confident am I about this focus? (1 = not yet, 5 = very)',[1,2,3,4,5])}<div style="height:12px"></div>${fld(b+'.sr.3',SR[3],'area')}${fld(b+'.sr.4',SR[4],'area')}
+ <h3>Pre-lesson meeting</h3>
+ <ul class="prompts"><li>What decisions have you made, and what led you to them?</li><li>What do you predict pupils will do at the key moment?</li><li>What will adults, including support staff, be doing then?</li></ul>
+ ${fld(b+'.pre','Meeting notes','area')}${fld(b+'.tried','What the teacher will try','area')}
+ <h3>Evidence to collect</h3>${EV.map((e,j)=>chk(`${b}.ev.${j}`,e)).join('')}
+ ${fld(b+'.evnotes','Evidence notes','area')}${fld(b+'.voice','Pupil voice: what pupils showed or chose','area')}
+ <h3>Post-lesson meeting</h3>${POST.map((q,j)=>fld(`${b}.post.${j}`,`${j+1}. ${q[0]}`,'area',null,q[1])).join('')}
+ <details class="fold"><summary>Coach self-check and coaching level</summary><div>${CHK.map((e,j)=>chk(`${b}.check.${j}`,e)).join('')}${fld(b+'.level','Coaching quality level of this conversation','select',LV)}</div></details>
+ <details class="fold"><summary>End-of-cycle check (teacher shares with coach only)</summary><div>
+ ${seg(b+'.ec.0','How much did the conversation feel like mine? (1 = led by the coach, 5 = shared)',[1,2,3,4,5])}<div style="height:12px"></div>
+ ${fld(b+'.ec.1','Did we look at real evidence, or mostly talk from memory?','area')}${fld(b+'.ec.2','Was I challenged in a useful way? Give an example.','area')}${fld(b+'.ec.3','What one change would make the next cycle more useful?','area')}</div></details>
+ </div>`}).join('')+`<div class="card"><div class="acts"><button class="btn" data-add="cycle">Add cycle ${p.cycles.length+1}</button><a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#review">Go to review</a></div></div>`}
+
+const RV=['What can pupils now show that they could not at the start?','Which pupils still need a different route in?','What has the teacher changed that has lasted?','What would the teacher choose to share with colleagues?'];
+function vReview(){return `<div class="card">${head(4,'End-of-term review','Review impact on pupils first, then on practice.')}${RV.map((q,i)=>fld(`review.${i}`,q,'area')).join('')}</div>
+ <div class="card"><h3 style="margin-top:0">Coaching quality levels</h3><table class="money"><tbody>
+ <tr><th>1. Emerging</th><td>Coach asks; teacher describes the lesson from memory. Mostly about teaching, not learning.</td></tr>
+ <tr><th>2. Developing</th><td>Teacher explains decisions and links them to pupil responses. Some suggestions.</td></tr>
+ <tr><th>3. Refining</th><td>Evidence used directly. Coach challenges assumptions; teacher problem-solves.</td></tr>
+ <tr><th>4. Co-constructive</th><td>Both build ideas together. New approaches shape the next plan.</td></tr></tbody></table></div>`}
+
+function chart(){const s=document.querySelector('#chart svg');if(!s)return;const p=P();
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=p.cycles.length,L=24,R=12,T=10,B=26;
+ const x=i=>n<2?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),y=v=>T+(5-v)*(H-T-B)/4;
+ const line=(k,col)=>{const pts=p.cycles.map((c,i)=>[x(i),y(Number(k(c))||0),Number(k(c))]).filter(q=>q[2]>0);
+  return `<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`).join('')};
+ let g='';for(let v=1;v<=5;v++)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="JetBrains Mono,monospace" fill="var(--muted)">${v}</text>`;
+ p.cycles.forEach((c,i)=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${W<300?'C':'Cycle '}${i+1}</text>`);
+ s.innerHTML=g+line(c=>c.ec[0],'var(--plum)')+line(c=>c.sr[2],'var(--pink)')}
+const ro=new ResizeObserver(chart);ro.observe(document.querySelector('#chart svg'));
+
+function summary(){const p=P(),st=status(p),r=route();
+ $('journey').innerHTML=steps.map((s,i)=>`<li class="${st[s[0]]?'done':''} ${r===s[0]?'current':''}"><a href="#${s[0]}" ${r===s[0]?'aria-current="step"':''}><span class="n">${st[s[0]]?'✓':i+1}</span>${s[1]}${s[0]==='cycles'?` <span class="s">${p.cycles.filter(c=>c.post[3]).length}/${p.a.cycles}</span>`:''}</a></li>`).join('');
+ const v=$('verdict'),done=st.review,started=st.observation;
+ v.className='verdict '+(done?'r-ok':started?'r-warn':'r-info');
+ $('vK').textContent=done?'Term reviewed':started?'Agreed focus · in progress':'No focus agreed yet';
+ $('vH').textContent=p.obs.focus||'Agree one focus with the teacher after the observation.';
+ $('vP').textContent=[p.a.teacher,p.a.cls].filter(Boolean).join(' · ')||'Teacher and class not yet named';
+ const confs=p.cycles.map(c=>Number(c.sr[2])).filter(x=>x>0);$('confNum').innerHTML=`${confs.length?confs.at(-1):'–'}<small>/5</small>`;
+ const nDone=p.cycles.filter(c=>c.post[3]).length,planned=Number(p.a.cycles)||3;
+ const items=[[st.agreement,'Coaching agreement in place'],[st.observation,'Observation recorded and focus agreed'],[nDone>=planned,`Cycles complete: ${nDone} of ${planned}`],[st.review,'End-of-term review written']];
+ const now=items.findIndex(x=>!x[0]);
+ $('where').innerHTML=items.map((x,i)=>`<li><span class="ico ${x[0]?'i-ok':i===now?'i-now':'i-no'}" aria-hidden="true">${x[0]?'✓':i===now?'›':'·'}</span><span>${esc(x[1])}${x[0]?'':i===now?' (next)':''}</span></li>`).join('');
+ $('tracker').innerHTML=p.cycles.map((c,i)=>`<tr><td>${i+1}</td><td style="white-space:nowrap">${esc(ukDate(c.date))}</td><td>${esc(c.tried)}</td><td>${esc(c.post[3])}</td><td class="n">${esc(c.sr[2])}</td></tr>`).join('');
+ $('planSel').innerHTML=S.plans.map(x=>`<option value="${esc(x.id)}" ${x.id===S.cur?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('sampleNote').hidden=!p.sample;chart()}
+
+function render(){$('view').innerHTML=({agreement:vAgreement,observation:vObs,cycles:vCycles,review:vReview})[route()]();summary()}
+
+$('view').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;setp(P(),k,t.dataset.bool?t.checked:t.value);save();summary()});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P();
+ if(b.dataset.seg){const v=b.dataset.v,cur=getp(p,b.dataset.seg);setp(p,b.dataset.seg,typeof cur==='number'?Number(v):v);b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));save();summary();return}
+ if(b.dataset.add==='evidence')p.obs.evidence.push({m:'',a:'',p:''});
+ else if(b.dataset.add==='strength')p.obs.strengths.push({s:'',e:''});
+ else if(b.dataset.add==='cycle'){p.cycles.push(blankCycle());save();render();const c=$('cy'+(p.cycles.length-1));if(c)c.scrollIntoView({block:'start'});return}
+ else if(b.dataset.del){const ks=b.dataset.del.split('.');const i=Number(ks.pop());const arr=getp(p,ks.join('.'));arr.splice(i,1);if(!arr.length)arr.push(ks.at(-1)==='evidence'?{m:'',a:'',p:''}:{s:'',e:''})}
+ else if(b.dataset.delcycle){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to remove';return}p.cycles.splice(Number(b.dataset.delcycle),1)}
+ else return;save();render()});
+$('planSel').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
+$('newPlan').addEventListener('click',()=>{const p=blankPlan('Plan '+(S.plans.filter(x=>!x.sample).length+1));S.plans.push(p);S.cur=p.id;save();if(location.hash==='#agreement')render();else location.hash='agreement';scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{render();const f=$('form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
+
+const dlg=$('dlg');
+const open=(t,p,txt,imp)=>{$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgTxt').value=txt;$('dlgImport').hidden=!imp;$('dlgMsg').textContent='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+function asText(){const p=P(),L=[];const q=(a,b)=>{if(b!==''&&b!=null)L.push(a+': '+b)};
+ L.push('COACHING PLAN: '+p.name,'');q('Teacher',p.a.teacher);q('Coach',p.a.coach);q('Class',p.a.cls);q('Cycles planned',p.a.cycles);q('Link to performance management',p.a.pm);q('Video consent',p.a.video);
+ L.push('','OBSERVATION');q('Lesson',p.obs.lesson);q('Date',ukDate(p.obs.date));q('Learning intention',p.obs.intent);
+ p.obs.evidence.forEach(r=>{if(r.m||r.a||r.p)L.push(`- ${r.m}: adults ${r.a}; pupils ${r.p}`)});
+ p.obs.strengths.forEach(r=>{if(r.s)L.push(`Strength: ${r.s} (${r.e})`)});
+ q('Focus',p.obs.focus);q('Why it matters',p.obs.why);q('What we will see',p.obs.see);
+ p.cycles.forEach((c,i)=>{L.push('',`CYCLE ${i+1}`);q('Date',ukDate(c.date));q('Confidence',c.sr[2]);q('Tried',c.tried);q('Evidence',c.evnotes);q('Pupil voice',c.voice);POST.forEach((t,j)=>q(t[0],c.post[j]));q('Coaching level',c.level)});
+ L.push('','END-OF-TERM REVIEW');RV.forEach((t,i)=>q(t,p.review[i]));return L.join('\n')}
+$('copyTxt').addEventListener('click',()=>open('Plan as text','Copy this into an email, a document or your records.',asText(),false));
+$('backup').addEventListener('click',()=>open('Backup or move plans','Copy this text and keep it safe, or paste a backup here and import it. Importing adds the plans to this device.',JSON.stringify(S.plans),true));
+$('dlgCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dlgTxt').value);$('dlgMsg').textContent='Copied.'}catch(e){$('dlgTxt').select();$('dlgMsg').textContent='Copy was blocked here. The text is selected: press Ctrl+C or Cmd+C.'}});
+$('dlgImport').addEventListener('click',()=>{try{const arr=JSON.parse($('dlgTxt').value);if(!Array.isArray(arr))throw 0;let n=0;
+ arr.forEach(p=>{if(p&&p.a&&p.obs&&Array.isArray(p.cycles)){if(S.plans.some(x=>x.id===p.id))p.id=uid();S.plans.push(p);n++}});
+ if(!n)throw 0;S.cur=S.plans.at(-1).id;save();render();$('dlgMsg').textContent=`Imported ${n} plan${n>1?'s':''}.`}catch(e){$('dlgMsg').textContent='That text is not a valid backup.'}});
+$('dlgClose').addEventListener('click',()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}});
+applyDisp();render();
+}
+</script>
+</body>
+</html>
