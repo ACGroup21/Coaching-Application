@@ -25,6 +25,67 @@ input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 </head>
 <body>
+<style>
+/* Splash: the coaching cycle draws itself as a ring, four stages light up in turn, the last (reflect) beats in orange, then the title and Begin button rise. */
+:root{--splash-bg:radial-gradient(120% 90% at 50% 40%,#FFFFFF 0%,#EDF2FF 45%,#CDDFFF 100%)}
+:root[data-theme=dark]{--splash-bg:radial-gradient(120% 90% at 50% 40%,#0D1F2D 0%,#0B151B 55%,#060C0E 100%)}
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:var(--splash-bg);overflow:hidden;text-align:center;transition:opacity .7s ease,visibility .7s,transform .7s ease}
+#splash.gone{opacity:0;visibility:hidden;transform:scale(1.04)}
+#splash[hidden]{display:none}
+#splash .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+#splash .o1{width:46vmax;height:46vmax;background:var(--o1);left:-14vmax;top:-12vmax;animation:sd1 14s ease-in-out infinite alternate}
+#splash .o2{width:38vmax;height:38vmax;background:var(--o2);right:-12vmax;bottom:-14vmax;animation:sd2 17s ease-in-out infinite alternate}
+@keyframes sd1{to{transform:translate(8vmax,6vmax) scale(1.12)}}@keyframes sd2{to{transform:translate(-7vmax,-5vmax) scale(.92)}}
+.sring{position:relative;width:min(300px,62vw);height:auto;overflow:visible}
+.sring .track{fill:none;stroke:var(--line);stroke-width:2}
+.sring .draw{fill:none;stroke:var(--plum);stroke-width:3;stroke-linecap:round;stroke-dasharray:566;stroke-dashoffset:566;animation:sdraw 1.6s .3s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes sdraw{to{stroke-dashoffset:0}}
+.sring .nd{opacity:0;transform-box:fill-box;transform-origin:center;animation:spop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.sring .nd circle{fill:var(--card);stroke:var(--plum);stroke-width:3}
+.sring .nd text{font-family:Jost,Futura,system-ui,sans-serif;font-size:15px;font-weight:600;fill:var(--plum)}
+.sring .lb{font-family:Jost,Futura,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;fill:var(--ink);opacity:0;animation:sfade .5s forwards}
+.sring .nd.now circle{fill:var(--pink);stroke:var(--pink)}.sring .nd.now text{fill:#fff}
+.sring .nd.now{animation:spop .55s cubic-bezier(.3,1.6,.5,1) forwards,sbeat 2.4s 3s ease-in-out infinite}
+.sring .orbit{transform-box:view-box;transform-origin:150px 150px;opacity:0;animation:sfade .4s 2.6s forwards,sspin 6s 2.6s linear infinite}
+.sring .orbit circle{fill:var(--pink)}
+.sring .mid{font-family:Jost,Futura,system-ui,sans-serif;fill:var(--ink);opacity:0;animation:sfade .6s 2.4s forwards}
+@keyframes spop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
+@keyframes sfade{to{opacity:1}}@keyframes sspin{to{transform:rotate(360deg)}}
+@keyframes sbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(.97)}24%{transform:scale(1.07)}34%{transform:scale(1)}}
+#splash .kick{position:relative;margin:14px 0 0;font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;font-size:clamp(12px,1.6vw,15px);letter-spacing:.34em;text-transform:uppercase;color:var(--plum);animation:srise .8s 2.5s ease both}
+#splash h1{position:relative;margin:0;font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--ink);animation:srise .8s 2.7s ease both}
+#splash .go{position:relative;margin-top:20px;width:240px;max-width:80vw;height:52px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font:500 15px/1 Jost,Futura,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 1px var(--pink),0 10px 30px rgba(0,59,128,.18);animation:srise .7s 3.2s ease both}
+#splash .go:hover{box-shadow:0 0 0 2px var(--pink),0 12px 34px rgba(209,99,0,.25)}
+#splash .jump{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px;animation:srise .7s 3.3s ease both}
+#splash .jump span{width:100%;font-size:13px;color:var(--muted)}
+#splash .jump button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--field-line);background:var(--card);color:var(--ink);font:500 15px/1 Jost,Futura,system-ui,sans-serif;cursor:pointer}
+#splash .jump button:hover{border-color:var(--pink);background:var(--blush)}
+#splash .note{position:relative;margin:10px 0 0;font-size:13px;color:var(--muted);animation:srise .7s 3.4s ease both}
+@keyframes srise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.entering .card,body.entering .verdict{animation:srise .6s ease both}
+body.entering .results .card:nth-of-type(2){animation-delay:.08s}body.entering .results .card:nth-of-type(3){animation-delay:.16s}body.entering .results .card:nth-of-type(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.sring .draw{stroke-dashoffset:0}.sring .nd,.sring .lb,.sring .mid,.sring .orbit{opacity:1}#splash.gone{transition:none!important}}
+</style>
+<div id="splash" role="dialog" aria-modal="true" aria-labelledby="splashT" hidden>
+  <div class="sp-head"><span class="sp-word">Coaching Plan</span><span class="sp-app">Teaching and learning</span></div>
+  <div class="sp-body">
+    <div class="sp-main">
+      <p class="sp-cap" id="spName"></p>
+      <h1 id="splashT">Your coaching plan</h1>
+      <p class="sp-p"><b id="spCount"></b></p>
+      <p class="sp-p">Carry on where you left off, or open any section.</p>
+      <ol class="tl" id="spList"></ol>
+      <div class="sp-acts"><button class="go" id="splashGo"><span id="spGoTxt">Continue</span><svg width="15" height="17" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></button><button class="sp-sec" id="spNew">Start a new plan</button></div>
+    </div>
+    <aside class="sp-side">
+      <h2 class="sp-h2" style="margin-top:0">Agreed focus</h2>
+      <p class="sp-p" id="spFocus"></p>
+      <div id="spPick"></div>
+      <h2 class="sp-h2">Your plans</h2>
+      <p class="sp-note">Saved only in this browser on this device. Nothing is sent to school leaders. Use Backup to move a plan.</p>
+    </aside>
+  </div>
+</div>
 <a class="skip" href="#form">Skip to the form</a>
 <div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 
@@ -56,15 +117,57 @@ header .right{margin-left:auto;display:flex;align-items:center;gap:10px}
   <span class="word">Coaching Plan</span>
   <span class="app">Teaching <span class="long">and learning</span></span>
   <div class="right">
-    <button class="dbtn" id="dispBtn" aria-expanded="false" aria-controls="dpanel"><b>Aa</b><span class="lbl">Display</span></button>
+    <button class="dbtn" id="dispBtn" aria-expanded="false" aria-controls="dpanel"><b>Aa</b><span class="lbl">Accessibility</span></button>
   </div>
-  <div class="dpanel" id="dpanel" hidden role="dialog" aria-label="Display settings">
-    <button class="close" id="dClose" aria-label="Close display settings">×</button>
-    <div class="grp"><h4>Theme</h4><div class="seg" id="thSeg"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div>
-    <div class="grp"><h4>Reading font</h4><div class="fontgrid" id="fontGrid"><button data-font="">Jost<br><small>default</small></button><button data-font="lexend" style="font-family:Lexend">Lexend</button><button data-font="atkinson" style="font-family:'Atkinson Hyperlegible'">Atkinson</button></div></div>
-    <div class="grp"><label class="tick"><input type="checkbox" id="spacing">Easier-read spacing</label></div>
+  <div class="dpanel" id="dpanel" hidden role="dialog" aria-label="Accessibility options">
+    <button class="close" id="dClose" aria-label="Close accessibility options">×</button>
+    <div class="grp"><h4>Theme</h4>
+      <div class="seg" id="thSeg" role="group" aria-label="Theme"><button data-th="auto" aria-describedby="autoHint">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div>
+      <p class="h autohint" id="autoHint">Auto matches your device's light or dark setting (currently: <b id="autoNow">Light</b>). Change it in your device's display settings, or pick Light or Dark here.</p></div>
+    <div class="grp"><h4>Screen cover</h4>
+      <p class="h">A coloured overlay that can make text easier to read with dyslexia or visual stress. Try a few colours.</p>
+      <div class="sw" id="swatches" role="group" aria-label="Screen cover colour"></div>
+      <label class="strl">Strength <span id="strVal"></span><input type="range" id="strength" min="10" max="70" step="5"></label></div>
+    <div class="grp"><h4>Font</h4>
+      <p class="h">Fonts designed to be easier to read, including for dyslexia.</p>
+      <div class="fontgrid" id="fontGrid" role="group" aria-label="Font">
+        <button data-font="">Atkinson<small>Hyperlegible (default)</small></button>
+        <button data-font="lexend" style="font-family:Lexend,system-ui">Lexend<small>Reading fluency</small></button>
+        <button data-font="arial" style="font-family:Arial,sans-serif">Arial<small>Familiar</small></button>
+        <button data-font="opendyslexic" style="font-family:OpenDyslexic,system-ui">OpenDyslexic<small>Weighted letters</small></button>
+      </div></div>
+    <div class="grp"><h4>Reading aids</h4>
+      <label class="tick"><input type="checkbox" id="rulerOn"><span><b>Reading ruler</b><small>Shades the screen except a band that follows your pointer or keyboard focus.</small></span></label>
+      <label class="tick" style="margin:0"><input type="checkbox" id="spacing"><span><b>Easier-read spacing</b><small>More space between letters, words and lines.</small></span></label></div>
+    <div class="grp"><h4>Background</h4>
+      <label class="tick" style="margin:0"><input type="checkbox" id="starsOn"><span><b>Moving star background</b><small>Soft coloured stars drifting behind the page. Switch off for a plain background.</small></span></label></div>
   </div>
 </header>
+<style>
+/* Accessibility options, as in the eligibility checker: theme, screen cover, fonts, reading ruler, spacing, background */
+.dpanel{max-height:calc(100vh - 90px);overflow:auto}
+.dpanel p.h{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
+.dpanel p.autohint{margin:8px 0 0;padding:0 10px;border-radius:6px;background:var(--blush);color:var(--ink);font-size:13.5px;max-height:0;opacity:0;overflow:hidden;transition:max-height .2s,opacity .2s,padding .2s}
+.dpanel p.autohint.on{max-height:120px;opacity:1;padding:8px 10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--field-line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--pink)}
+.sw button.none{background:var(--field);font-size:15px;color:var(--muted)}
+.strl{display:block;margin-top:12px;font-size:13px;color:var(--ink)}.strl span{font-family:var(--mono);color:var(--muted)}
+.dpanel input[type=range]{width:100%;accent-color:var(--pink)}.dpanel input[type=range]:disabled{opacity:.4}
+.fontgrid button small{display:block;font-size:12.5px;color:var(--muted)}
+.dpanel .tick span small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}.dpanel .tick b{font-weight:600}
+:root[data-font=opendyslexic]{--font:"OpenDyslexic",system-ui,sans-serif}:root[data-font=opendyslexic] body{font-size:15px}
+#cover{position:fixed;inset:0;z-index:150;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity .25s,background .25s}
+:root[data-theme=dark] #cover{mix-blend-mode:normal}
+#ruler{position:fixed;inset:0;z-index:149;pointer-events:none;display:none}#ruler.on{display:block}
+#ruler i{position:absolute;left:0;right:0;background:rgba(0,0,0,.42)}#ruler .t{top:0}#ruler .b{bottom:0}
+#ruler .edge{position:absolute;left:0;right:0;height:2px;background:var(--pink);opacity:.7}
+.bgfx canvas.stars{position:absolute;inset:0;width:100%;height:100%}
+:root[data-bg=plain] .bgfx i,:root[data-bg=plain] .bgfx canvas{display:none}
+</style>
+<div id="cover" aria-hidden="true"></div>
+<div id="ruler" aria-hidden="true"><i class="t"></i><i class="b"></i><span class="edge e1"></span><span class="edge e2"></span></div>
 
 <style>
 .journey{position:sticky;top:0;z-index:35;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -122,6 +225,7 @@ details.fold summary::-webkit-details-marker{display:none}
 details.fold summary::before{content:"+";display:inline-block;width:16px;font-weight:700}details.fold[open] summary::before{content:"–"}
 details.fold>div{padding:0 12px 12px}
 .cyhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h3[id]{scroll-margin-top:84px}h3[id]:focus{outline:none}
 .lnk{border:0;background:none;padding:4px 2px;color:var(--pink-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
 </style>
 <main>
@@ -156,7 +260,7 @@ table.money td.n{font-family:var(--mono);font-size:14.5px;color:var(--ink);text-
   <div class="verdict r-info" id="verdict"><div class="k" id="vK">Agreed focus</div><h2 id="vH"></h2><p id="vP"></p></div>
   <div class="card"><h3 style="margin-top:0">Teacher confidence</h3>
     <div class="readout"><div class="big" id="confNum">–<small>/5</small></div><div><div class="fig" id="chart"><svg role="img" aria-label="Confidence and ownership by cycle"></svg></div>
-    <div class="key"><span><i style="background:var(--pink)"></i>Confidence in the focus</span><span><i style="background:var(--plum)"></i>Conversation felt shared</span></div></div></div>
+    <div class="key"><span><i style="background:var(--plum)"></i>Confidence in the focus</span><span><i style="background:var(--muted)"></i>Conversation felt shared</span></div></div></div>
   </div>
   <div class="card"><h3 style="margin-top:0">Where the plan is</h3><ul class="means" id="where"></ul></div>
   <div class="card"><h3 style="margin-top:0">Term tracker</h3><div class="tablewrap"><table class="money"><thead><tr><th>Cycle</th><th>Date</th><th>What was tried</th><th>Next step</th><th style="text-align:right">Conf.</th></tr></thead><tbody id="tracker"></tbody></table></div></div>
@@ -184,22 +288,146 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;font-size:13px;color
 </dialog>
 <footer>Saved only in this browser on this device, so coaching records stay with the person using it. Use Backup to move a plan to another device. Approach based on Lofthouse, Leat and Towler (2010), <i>Coaching for Teaching and Learning</i>.</footer>
 
+<style id="look-public-sector">
+/* LOOK: Public sector plain. White page, near-black text, one blue, yellow focus and highlight, Atkinson Hyperlegible, square corners. No government branding. */
+:root{--plum:#1D70B8;--pink:#0B0C0C;--pink-deep:#0B0C0C;--blush:#FFDD00;--ink:#0B0C0C;--text:#0B0C0C;--muted:#505A5F;--line:#B1B4B6;--card:#fff;--field:#fff;--field-line:#0B0C0C;--btn-bg:#00703C;--btn-fg:#fff;--seg-on-bg:#0B0C0C;--seg-on-fg:#fff;--ok:#00703C;--ok-bg:#F3F2F1;--ok-line:#B1B4B6;--warn:#1D70B8;--warn-bg:#F3F2F1;--warn-line:#B1B4B6;--info:#505A5F;--bg-a:#fff;--bg-b:#fff;--bg-c:#fff;--mil-bg:#F3F2F1;--font:"Atkinson Hyperlegible",Arial,sans-serif;--splash-bg:#fff}
+:root[data-theme=dark]{--plum:#5694CA;--pink:#FFDD00;--pink-deep:#FFDD00;--blush:#2E2A0A;--ink:#F3F2F1;--text:#E4E4E2;--muted:#B1B4B6;--line:#3C4146;--card:#16191C;--field:#1E2226;--field-line:#B1B4B6;--seg-on-bg:#FFDD00;--seg-on-fg:#0B0C0C;--ok:#4FBF85;--ok-bg:#1E2226;--ok-line:#3C4146;--warn:#5694CA;--warn-bg:#1E2226;--warn-line:#3C4146;--bg-a:#0F1113;--bg-b:#0F1113;--bg-c:#0F1113;--mil-bg:#1E2226;--splash-bg:#0F1113}
+:root[data-font=arial]{--font:Arial,Helvetica,sans-serif}
+.bgfx i{display:none}
+header{background:#0B0C0C;border-bottom:10px solid #1D70B8}
+header .word{font-family:var(--font);font-weight:700;letter-spacing:0}
+header .app{font-family:var(--font);text-transform:none;letter-spacing:0;color:#fff;font-size:16px;border-left-color:#fff}
+.dbtn{font-family:var(--font);border-radius:0;border-color:#fff;background:#0B0C0C;letter-spacing:0}
+.dbtn:hover{border-color:#FFDD00}
+.card,.verdict,dialog,.dpanel,details.fold,.prompts,.fontgrid button,.journey a,.sw button[aria-pressed=true]{border-radius:0}
+.step,h3,.verdict .k,.dpanel h4,table.money thead th,.rows .hd{text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
+.step,.verdict .k,.dpanel h4,table.money thead th,.rows .hd{font-size:16px!important}
+h3{font-size:19px!important}
+h1,h2,.verdict h2{font-weight:700}
+.step b{background:#0B0C0C!important;color:#FFDD00!important}
+.journey li.current a{border:2px solid #0B0C0C;background:#FFDD00;color:#0B0C0C}
+.journey li.current .n{background:#0B0C0C;border-color:#0B0C0C;color:#fff}
+:root[data-theme=dark] .journey li.current a{border-color:#FFDD00;background:#2E2A0A;color:#F3F2F1}
+.btn{border-radius:0;font-weight:700;letter-spacing:0;box-shadow:0 2px 0 #002D18}
+.btn.ghost{background:#F3F2F1;color:#0B0C0C;border-color:#F3F2F1;box-shadow:0 2px 0 #929191}
+.seg{border-radius:0;border:2px solid var(--field-line)}
+.seg button{font-weight:700}
+input[type=text],input[type=date],select,textarea{border:2px solid var(--field-line)!important;border-radius:0!important}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FFDD00!important;outline-offset:0!important;box-shadow:inset 0 0 0 2px #0B0C0C}
+button:focus-visible,a:focus-visible{outline:3px solid #FFDD00!important;outline-offset:0!important;background:#FFDD00!important;color:#0B0C0C!important;box-shadow:0 4px 0 #0B0C0C!important;text-decoration:none}
+.verdict{border-left:6px solid #1D70B8!important}
+.verdict.r-ok{border-left-color:#00703C!important}
+.verdict .k{color:#1D70B8!important}.verdict.r-ok .k{color:#00703C!important}
+.big{color:#0B0C0C}:root[data-theme=dark] .big{color:#FFDD00}
+.lnk,a{color:#1D70B8}
+.ico.i-now{background:#0B0C0C}:root[data-theme=dark] .ico.i-now{background:#FFDD00}
+.x{border-radius:0!important;border:2px solid var(--field-line)!important}
+#splash .orb{display:none}
+#splash .kick{font-family:var(--font);text-transform:none;letter-spacing:0;font-size:18px;font-weight:700;color:#1D70B8}
+#splash h1{font-family:var(--font);font-weight:700}
+#splash .go{font-family:var(--font);border-radius:0;letter-spacing:.02em;text-transform:none;font-weight:700;font-size:19px;background:#00703C;color:#fff;box-shadow:0 2px 0 #002D18}
+#splash .jump button{font-family:var(--font);border-radius:0;border:2px solid #0B0C0C;background:#F3F2F1;font-weight:700}
+#splash .note{font-family:var(--font)}
+.sring .lb,.sring .nd text,.sring .mid{font-family:"Atkinson Hyperlegible",Arial,sans-serif}
+.sring .nd.now circle{fill:#FFDD00;stroke:#0B0C0C}.sring .nd.now text{fill:#0B0C0C}
+.para>span{color:#1D70B8;font-weight:700}
+.cycle li{border-radius:0;border-width:2px}
+.cycle li.now{background:#FFDD00;border-color:#0B0C0C}
+.cycle li.now .num{background:#0B0C0C;color:#FFDD00}
+.cycle .num{background:#1D70B8}
+.loop i{border-top-color:#1D70B8}.loop{color:#0B0C0C}
+.prog i{background:#1D70B8}
+.meta b{font-weight:700}
+/* Splash as a public-sector start page */
+#splash{display:block;padding:0;text-align:left;overflow-y:auto;background:#fff;gap:0}
+:root[data-theme=dark] #splash{background:#0F1113}
+#splash[hidden]{display:none}
+.sp-head{display:flex;align-items:center;gap:14px;background:#0B0C0C;color:#fff;padding:16px max(calc((100% - 1020px)/2 + max(5vw,16px)),max(5vw,16px));border-bottom:10px solid #1D70B8}
+.sp-word{font-family:var(--font);font-weight:700;font-size:20px}
+.sp-app{font-family:var(--font);font-size:16px;border-left:1px solid #fff;padding-left:14px}
+.sp-body{max-width:1020px;margin:0 auto;padding:40px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:48px;align-items:start;font-family:var(--font);color:var(--ink)}
+@media(max-width:820px){.sp-body{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:28px}}
+#splash h1{margin:0 0 20px;font-size:clamp(36px,5vw,48px);line-height:1.04;font-weight:700;color:var(--ink);animation:none;text-align:left}
+.sp-lead{margin:0 0 20px;font-size:21px;line-height:1.45;max-width:32em}
+.sp-p{margin:0 0 12px;font-size:19px;line-height:1.5}
+.sp-list{margin:0 0 28px;padding-left:22px;font-size:19px;line-height:1.5}.sp-list li{margin-bottom:6px}
+#splash .go{display:inline-flex;align-items:center;gap:12px;width:auto;height:auto;min-height:56px;margin:0 0 36px;padding:12px 22px;animation:none;font-size:22px}
+.sp-h2{margin:28px 0 10px;font-size:24px;font-weight:700;line-height:1.2;color:var(--ink)}
+.sp-links{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+.sp-link{border:0;background:none;padding:2px 0;font:inherit;font-size:19px;color:#1D70B8;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;text-align:left;min-height:32px}
+.sp-link:hover{color:#003078;text-decoration-thickness:3px}
+:root[data-theme=dark] .sp-link{color:#8FB8E6}
+.sp-side{border-top:6px solid #1D70B8;padding-top:20px}
+.sp-side .sring{display:block;width:100%;max-width:240px;margin:6px auto 10px}
+.sring .track{stroke:#B1B4B6}
+.sring .lb{font-size:16px;font-weight:700;letter-spacing:0;fill:var(--ink)}
+.sring .mid{fill:var(--ink)}
+.sp-steps{margin:0 0 10px;padding-left:22px;font-size:17px;line-height:1.45}.sp-steps li{margin-bottom:6px}
+.sp-note{margin:0;font-size:17px;color:var(--muted)}
+#splash .jump,#splash .kick{display:none}
+.sp-cap{margin:0 0 6px;font-size:19px;color:var(--muted)}
+.tl{list-style:none;margin:8px 0 28px;padding:0;border-top:1px solid #B1B4B6}
+.tl li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #B1B4B6}
+.tl .sp-link{font-size:19px;padding:0;min-height:auto}
+.tl small{display:block;font-size:16px;color:var(--muted);margin-top:2px}
+.stag{flex:none;display:inline-block;padding:4px 10px;font-size:17px;line-height:1.25}
+.stag.done{background:#CCE2D8;color:#005A30}.stag.prog{background:#BBD4EA;color:#0C2D4A}.stag.todo{background:#EEEFEF;color:#383F43}
+:root[data-theme=dark] .stag.done{background:#005A30;color:#CCE2D8}:root[data-theme=dark] .stag.prog{background:#0C2D4A;color:#BBD4EA}:root[data-theme=dark] .stag.todo{background:#383F43;color:#EEEFEF}
+.sp-acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#splash .go{margin:0;font-size:19px;min-height:48px;padding:8px 20px}
+.sp-sec{min-height:48px;padding:8px 20px;border:0;background:#F3F2F1;color:#0B0C0C;font:700 19px var(--font);box-shadow:0 2px 0 #929191;cursor:pointer}
+.sp-pick{margin:-4px 0 8px}.sp-pick label{display:block;font-size:16px;font-weight:700;margin-bottom:6px}
+.sp-pick select{font-size:16px}
+@media(max-width:600px){.tl li{flex-direction:column;align-items:flex-start;gap:8px}}
+.journey li.home a{color:#1D70B8;text-decoration:underline;text-underline-offset:3px}.journey li.home .n{border:0;background:none;color:#1D70B8;font-size:16px}
+</style>
 <script>
 {
 const root=document.documentElement,hostTheme=root.getAttribute('data-theme');
-const DK='coachingDisplay.v1';let D={th:'auto',font:'',sp:false};try{Object.assign(D,JSON.parse(localStorage.getItem(DK))||{})}catch(e){}
-function applyDisp(){let t=D.th;if(t==='auto')t=hostTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
- root.setAttribute('data-theme',t);if(D.font)root.setAttribute('data-font',D.font);else root.removeAttribute('data-font');root.classList.toggle('spacing',!!D.sp);
+const DK='coachingDisplay.v3';let D={th:'light',font:'',sp:false,cover:'none',strength:30,ruler:false,stars:false};try{Object.assign(D,JSON.parse(localStorage.getItem(DK))||{})}catch(e){}
+const COVERS=[['none','None',''],['cream','Cream','#FFF1C9'],['yellow','Yellow','#FFE66B'],['peach','Peach','#FFCBA4'],['pink','Pink','#FFE6C2'],['lilac','Lilac','#D8C7FF'],['blue','Blue','#A9D6FF'],['aqua','Aqua','#A6EEE4'],['green','Green','#BDEFB8'],['grey','Grey','#CFCFCF']];
+const FONT_CSS={lexend:'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap',atkinson:'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap',opendyslexic:['https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/400.css','https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/700.css']};
+const loadFont=f=>{const u=FONT_CSS[f];if(!u)return;[].concat(u).forEach(h=>{if(document.querySelector('link[href="'+h+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)})};
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const g=id=>document.getElementById(id);
+g('swatches').innerHTML=COVERS.map(c=>`<button data-c="${c[0]}" class="${c[0]==='none'?'none':''}" style="${c[2]?'background:'+c[2]:''}" aria-label="${c[1]}" title="${c[1]}">${c[0]==='none'?'⊘':''}</button>`).join('');
+function applyDisp(){let t=D.th;if(t==='auto')t=mq.matches?'dark':(hostTheme||'light');
+ root.setAttribute('data-theme',t);if(D.font){loadFont(D.font);root.setAttribute('data-font',D.font)}else root.removeAttribute('data-font');root.classList.toggle('spacing',!!D.sp);
+ root.setAttribute('data-bg',D.stars===false?'plain':'stars');
  document.querySelectorAll('#thSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===D.th));
  document.querySelectorAll('#fontGrid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.font===D.font));
- document.getElementById('spacing').checked=!!D.sp;try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){};if(typeof chart==='function')chart()}
-const dp=document.getElementById('dpanel'),db=document.getElementById('dispBtn');
-const dshow=v=>{dp.hidden=!v;db.setAttribute('aria-expanded',v)};
-db.addEventListener('click',()=>dshow(dp.hidden));document.getElementById('dClose').addEventListener('click',()=>dshow(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')dshow(false)});
-document.getElementById('thSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.th=b.dataset.th;applyDisp()}});
-document.getElementById('fontGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.font=b.dataset.font;applyDisp()}});
-document.getElementById('spacing').addEventListener('change',e=>{D.sp=e.target.checked;applyDisp()});
+ g('autoNow').textContent=mq.matches?'Dark':'Light';
+ const c=COVERS.find(x=>x[0]===D.cover)||COVERS[0],cv=g('cover');cv.style.background=c[2]||'transparent';cv.style.opacity=c[2]?String(D.strength/100*(t==='dark'?.6:1)):'0';
+ document.querySelectorAll('#swatches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===D.cover));
+ g('strength').value=D.strength;g('strVal').textContent=D.strength+'%';g('strength').disabled=!c[2];
+ g('spacing').checked=!!D.sp;g('rulerOn').checked=!!D.ruler;g('starsOn').checked=D.stars!==false;g('ruler').classList.toggle('on',!!D.ruler);
+ try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){};if(typeof chart==='function')chart()}
+const dp=g('dpanel'),db=g('dispBtn');
+const dshow=v=>{dp.hidden=!v;db.setAttribute('aria-expanded',v);if(v){['lexend','atkinson','opendyslexic'].forEach(loadFont);const f=dp.querySelector('button[aria-pressed=true]');if(f)f.focus()}};
+db.addEventListener('click',()=>dshow(dp.hidden));g('dClose').addEventListener('click',()=>{dshow(false);db.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dp.hidden){dshow(false);db.focus()}});
+document.addEventListener('click',e=>{if(!dp.hidden&&!dp.contains(e.target)&&!db.contains(e.target))dshow(false)});
+g('thSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.th=b.dataset.th;applyDisp()}});
+g('fontGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.font=b.dataset.font;applyDisp()}});
+g('swatches').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.cover=b.dataset.c;applyDisp()}});
+g('strength').addEventListener('input',e=>{D.strength=+e.target.value;applyDisp()});
+g('spacing').addEventListener('change',e=>{D.sp=e.target.checked;applyDisp()});
+g('rulerOn').addEventListener('change',e=>{D.ruler=e.target.checked;applyDisp()});
+g('starsOn').addEventListener('change',e=>{D.stars=e.target.checked;applyDisp()});
+mq.addEventListener&&mq.addEventListener('change',()=>{if(D.th==='auto')applyDisp()});
+{const a=document.querySelector('#thSeg [data-th=auto]'),h=g('autoHint'),s=on=>h.classList.toggle('on',on);a.addEventListener('mouseenter',()=>s(true));a.addEventListener('mouseleave',()=>s(false));a.addEventListener('focus',()=>s(true));a.addEventListener('blur',()=>s(false))}
+{const r=g('ruler'),t=r.querySelector('.t'),b=r.querySelector('.b'),e1=r.querySelector('.e1'),e2=r.querySelector('.e2'),H=64;
+ const at=y=>{const top=Math.max(0,y-H/2);t.style.height=top+'px';b.style.top=(top+H)+'px';e1.style.top=top+'px';e2.style.top=(top+H-2)+'px'};at(innerHeight/2);
+ document.addEventListener('pointermove',e=>{if(D.ruler)at(e.clientY)},{passive:true});
+ document.addEventListener('focusin',e=>{if(!D.ruler)return;const rc=e.target.getBoundingClientRect();at(rc.top+rc.height/2)})}
+{const bg=document.querySelector('.bgfx'),cv=document.createElement('canvas');cv.className='stars';cv.setAttribute('aria-hidden','true');bg.appendChild(cv);
+ const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,stars=[];
+ const cols=()=>root.getAttribute('data-theme')==='dark'?['255,199,140','112,181,255','255,255,255','209,99,0']:['209,99,0','0,59,128','246,173,110','91,150,230'];
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+ const seed=()=>{const n=Math.round(Math.min(70,W*H/16000));stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.8,c:Math.floor(Math.random()*4),vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12,p:Math.random()*6.28}))};
+ const draw=()=>{ctx.clearRect(0,0,W,H);const cs=cols();for(const s of stars){const a=.35+.3*Math.sin(s.p);ctx.beginPath();ctx.fillStyle=`rgba(${cs[s.c]},${a*.25})`;ctx.arc(s.x,s.y,s.r*4,0,6.29);ctx.fill();ctx.beginPath();ctx.fillStyle=`rgba(${cs[s.c]},${a})`;ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill()}};
+ const tick=()=>{if(D.stars!==false&&!document.hidden){for(const s of stars){s.x+=s.vx;s.y+=s.vy;s.p+=.015;if(s.y<-10){s.y=H+10;s.x=Math.random()*W}if(s.x<-10)s.x=W+10;if(s.x>W+10)s.x=-10}draw()}requestAnimationFrame(tick)};
+ size();seed();draw();addEventListener('resize',()=>{size();seed();draw()});if(!still)requestAnimationFrame(tick)}
 
 const KEY='coachingPlans.v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,7 +456,7 @@ const getp=(o,path)=>path.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const setp=(o,path,v)=>{const ks=path.split('.');const last=ks.pop();ks.reduce((x,k)=>x[k],o)[last]=v};
 const $=id=>document.getElementById(id);
 const steps=[['agreement','Agreement'],['observation','Observation and focus'],['cycles','Cycles'],['review','Review']];
-const route=()=>{const h=location.hash.slice(1);return steps.some(s=>s[0]===h)?h:'agreement'};
+let lastRoute='agreement';const route=()=>{const h=location.hash.slice(1);if(steps.some(s=>s[0]===h))lastRoute=h;return lastRoute};
 const status=p=>({agreement:!!(p.a.teacher&&p.a.coach),observation:!!p.obs.focus,cycles:p.cycles.some(c=>c.post[3]),review:p.review.some(Boolean)});
 
 const fld=(path,label,type='text',opts,help)=>{const v=getp(P(),path);const h=help?`<small>${help}</small>`:'';
@@ -269,7 +497,7 @@ const LV=[['','Not recorded'],['1','1. Emerging: teacher recounts the lesson fro
 function vCycles(){const p=P();return p.cycles.map((c,i)=>{const b=`cycles.${i}`;return `<div class="card" id="cy${i}">
  <div class="cyhead"><div class="step"><b>${i+1}</b>Cycle ${i+1}</div>${p.cycles.length>1?`<button class="lnk" data-delcycle="${i}">Remove</button>`:''}</div>
  ${fld(b+'.date','Lesson date','date')}
- <h3>Teacher self-reflection</h3><p class="lead">The teacher completes this before the pre-lesson meeting and keeps it.</p>
+ <h3 id="sr${i}" tabindex="-1">Teacher self-reflection</h3><p class="lead">The teacher completes this before the pre-lesson meeting and keeps it.</p>
  ${fld(b+'.sr.0',SR[0],'area')}${fld(b+'.sr.1',SR[1],'area')}${seg(b+'.sr.2','How confident am I about this focus? (1 = not yet, 5 = very)',[1,2,3,4,5])}<div style="height:12px"></div>${fld(b+'.sr.3',SR[3],'area')}${fld(b+'.sr.4',SR[4],'area')}
  <h3>Pre-lesson meeting</h3>
  <ul class="prompts"><li>What decisions have you made, and what led you to them?</li><li>What do you predict pupils will do at the key moment?</li><li>What will adults, including support staff, be doing then?</li></ul>
@@ -298,11 +526,11 @@ function chart(){const s=document.querySelector('#chart svg');if(!s)return;const
   return `<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`).join('')};
  let g='';for(let v=1;v<=5;v++)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="JetBrains Mono,monospace" fill="var(--muted)">${v}</text>`;
  p.cycles.forEach((c,i)=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${W<300?'C':'Cycle '}${i+1}</text>`);
- s.innerHTML=g+line(c=>c.ec[0],'var(--plum)')+line(c=>c.sr[2],'var(--pink)')}
+ s.innerHTML=g+line(c=>c.ec[0],'var(--muted)')+line(c=>c.sr[2],'var(--plum)')}
 const ro=new ResizeObserver(chart);ro.observe(document.querySelector('#chart svg'));
 
 function summary(){const p=P(),st=status(p),r=route();
- $('journey').innerHTML=steps.map((s,i)=>`<li class="${st[s[0]]?'done':''} ${r===s[0]?'current':''}"><a href="#${s[0]}" ${r===s[0]?'aria-current="step"':''}><span class="n">${st[s[0]]?'✓':i+1}</span>${s[1]}${s[0]==='cycles'?` <span class="s">${p.cycles.filter(c=>c.post[3]).length}/${p.a.cycles}</span>`:''}</a></li>`).join('');
+ $('journey').innerHTML=`<li class="home"><a href="#start"><span class="n" aria-hidden="true">≡</span>Overview</a></li>`+steps.map((s,i)=>`<li class="${st[s[0]]?'done':''} ${r===s[0]?'current':''}"><a href="#${s[0]}" ${r===s[0]?'aria-current="step"':''}><span class="n">${st[s[0]]?'✓':i+1}</span>${s[1]}${s[0]==='cycles'?` <span class="s">${p.cycles.filter(c=>c.post[3]).length}/${p.a.cycles}</span>`:''}</a></li>`).join('');
  const v=$('verdict'),done=st.review,started=st.observation;
  v.className='verdict '+(done?'r-ok':started?'r-warn':'r-info');
  $('vK').textContent=done?'Term reviewed':started?'Agreed focus · in progress':'No focus agreed yet';
@@ -330,7 +558,7 @@ $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else return;save();render()});
 $('planSel').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
 $('newPlan').addEventListener('click',()=>{const p=blankPlan('Plan '+(S.plans.filter(x=>!x.sample).length+1));S.plans.push(p);S.cur=p.id;save();if(location.hash==='#agreement')render();else location.hash='agreement';scrollTo(0,0)});
-window.addEventListener('hashchange',()=>{render();const f=$('form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
+window.addEventListener('hashchange',()=>{if(location.hash==='#start')return;render();const f=$('form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
 
 const dlg=$('dlg');
 const open=(t,p,txt,imp)=>{$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgTxt').value=txt;$('dlgImport').hidden=!imp;$('dlgMsg').textContent='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
@@ -350,6 +578,46 @@ $('dlgImport').addEventListener('click',()=>{try{const arr=JSON.parse($('dlgTxt'
  if(!n)throw 0;S.cur=S.plans.at(-1).id;save();render();$('dlgMsg').textContent=`Imported ${n} plan${n>1?'s':''}.`}catch(e){$('dlgMsg').textContent='That text is not a valid backup.'}});
 $('dlgClose').addEventListener('click',()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}});
 applyDisp();render();
+
+const sp=$('splash');let seen=false;try{seen=sessionStorage.getItem('coachingSplash')==='1'}catch(e){}
+function secStatus(p){const filled=o=>Object.values(o).some(v=>typeof v==='string'?v.trim():false);
+ const nDone=p.cycles.filter(c=>c.post[3]).length,planned=Number(p.a.cycles)||3;
+ const ag=p.a.teacher&&p.a.coach?2:(p.a.teacher||p.a.coach||p.a.cls)?1:0;
+ const ob=p.obs.focus?2:(p.obs.lesson||p.obs.intent||p.obs.evidence.some(filled))?1:0;
+ const cy=nDone>=planned?2:(nDone||p.cycles.some(c=>c.sr[0]||c.sr[1]||c.pre||c.tried))?1:0;
+ const rv=p.review.every(Boolean)?2:p.review.some(Boolean)?1:0;
+ return {ag,ob,cy,rv,nDone,planned}}
+let goTo='agreement';
+function buildSplash(){const p=P(),st=secStatus(p);
+ const T=['<span class="stag todo">Not started</span>','<span class="stag prog">In progress</span>','<span class="stag done">Completed</span>'];
+ const rows=[['agreement','1. Coaching agreement','Teacher, coach, consent and confidentiality',st.ag],['observation','2. Observation and focus','Evidence, strengths and the focus question',st.ob],['questions','3. Coaching cycles',`Questionnaires and meeting records: ${st.nDone} of ${st.planned} done`,st.cy],['review','4. End-of-term review','Impact on pupils and practice',st.rv]];
+ $('spName').textContent=p.name;
+ const n=[st.ag,st.ob,st.cy,st.rv].filter(x=>x===2).length;$('spCount').textContent=`You have completed ${n} of 4 sections.`;
+ $('spList').innerHTML=rows.map(r=>`<li><span><button class="sp-link" data-jump="${r[0]}">${esc(r[1])}</button><small>${esc(r[2])}</small></span>${T[r[3]]}</li>`).join('');
+ $('spFocus').textContent=p.obs.focus||'No focus agreed yet.';
+ const ci=p.cycles.findIndex(c=>!c.post[3]);
+ if(st.ag<2){goTo='agreement';$('spGoTxt').textContent='Continue with the agreement'}
+ else if(st.ob<2){goTo='observation';$('spGoTxt').textContent='Continue with the observation'}
+ else if(st.cy<2){goTo='cycle:'+(ci<0?p.cycles.length:ci);$('spGoTxt').textContent='Continue with cycle '+((ci<0?p.cycles.length:ci)+1)}
+ else if(st.rv<2){goTo='review';$('spGoTxt').textContent='Continue with the review'}
+ else{goTo='review';$('spGoTxt').textContent='View the review'}
+ $('spPick').innerHTML=S.plans.length>1?`<div class="sp-pick"><label for="spSel">Open a different plan</label><select id="spSel">${S.plans.map(x=>`<option value="${esc(x.id)}" ${x.id===S.cur?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:'';}
+function openStart(){buildSplash();sp.classList.remove('gone');sp.hidden=false;sp.scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>{try{$('splashGo').focus({preventScroll:true,focusVisible:false})}catch(e){}},50)}
+if(!location.hash||location.hash==='#start')openStart();
+addEventListener('hashchange',()=>{if(location.hash==='#start')openStart()});
+function enter(to){if(sp.hidden||sp.classList.contains('gone'))return;try{sessionStorage.setItem('coachingSplash','1')}catch(e){}
+ sp.classList.add('gone');document.body.style.overflow='';document.body.classList.add('entering');
+ setTimeout(()=>{sp.hidden=true;document.body.classList.remove('entering')},900);
+ let i=-1;if(to&&to.startsWith('cycle:')){i=Number(to.slice(6));if(i>=P().cycles.length){P().cycles.push(blankCycle());save()}to='questions'}
+ const h={agreement:'agreement',observation:'observation',questions:'cycles',review:'review'}[to]||(location.hash==='#start'?route():route());
+ if(location.hash!=='#'+h)location.hash=h;else render();
+ setTimeout(()=>{if(to==='questions'){const n=i>=0?i:P().cycles.length-1;const el=$('sr'+n);if(el){el.scrollIntoView({block:'start'});el.focus({preventScroll:true})}}
+  else{const f=document.querySelector('#view input,#view textarea');if(f&&to)f.focus({preventScroll:true});scrollTo(0,0)}},80)}
+$('splashGo').addEventListener('click',()=>enter(goTo));
+$('spNew').addEventListener('click',()=>{const p=blankPlan('Plan '+(S.plans.filter(x=>!x.sample).length+1));S.plans.push(p);S.cur=p.id;save();enter('agreement')});
+sp.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)enter(b.dataset.jump)});
+sp.addEventListener('change',e=>{if(e.target.id==='spSel'){S.cur=e.target.value;save();render();buildSplash()}});
+sp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();enter()}});
 }
 </script>
 </body>
