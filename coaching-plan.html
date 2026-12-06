@@ -80,6 +80,7 @@ body.entering .results .card:nth-of-type(2){animation-delay:.08s}body.entering .
     <aside class="sp-side">
       <h2 class="sp-h2" style="margin-top:0">Agreed focus</h2>
       <p class="sp-p" id="spFocus"></p>
+      <p class="sp-p"><button class="sp-link" id="spDemo">See a finished example</button></p>
       <div id="spPick"></div>
       <h2 class="sp-h2">Your plans</h2>
       <p class="sp-note">Saved only in this browser on this device. Nothing is sent to school leaders. Use Backup to move a plan.</p>
@@ -447,6 +448,18 @@ const sample=()=>{const p=blankPlan('Sample: Poplars story lesson');p.sample=tru
   pre:'Support staff sit beside pupils who did not respond',tried:'Two-picture choice board, adults repositioned',ev:[true,true,true,false,true],evnotes:'11 of 12 made a choice; 2 seemed to choose at random',
   post:['11 of 12 pupils chose a picture','Four more pupils responded; not yet clear that all understood','Two chose at random: how do we know they understood?','Act out the event with a prop first, then choose'],check:[true,true,true,true],level:'3',ec:[4,'Real evidence: the choice board record','Yes: the random-choice question','More time to watch the clip together']});
  return p};
+const demoFull=()=>{const p=sample();p.id='demo-full';p.name='Finished example: Poplars, autumn term';p.obs.date='2026-09-17';
+ Object.assign(p.cycles[0],{date:'2026-09-24',ec:[3,'Mostly real evidence: the choice board record','Yes: how do we know the random choosers understood?','More time to watch the clip together'],level:'2'});
+ const c2=blankCycle();Object.assign(c2,{date:'2026-10-15',sr:['Show the order of two events','Act it out with a prop first, then choose the picture; AAC for two pupils',3,'The pupil who chose at random last time','Whether acting out first changes their choices'],
+  pre:'Two props for each event. Teaching assistant models the acting out first.',tried:'Act out each event with a prop, then choose the picture',ev:[true,true,true,true,true],evnotes:'10 of 12 chose the right order after acting out. Both pupils who guessed last time chose correctly.',voice:'Most pupils pointed to the happy symbol for the acting out.',
+  post:['10 of 12 chose the right order after acting it out','Acting out helped the two pupils who guessed last time','Is it the acting out, or just the extra time, that helps?','Try three events in order, keeping the acting out'],check:[true,true,true,true],level:'3',ec:[4,'Real evidence: the choice record and a 2-minute clip','Yes: acting out versus extra time','Agree who records the evidence before the lesson']});
+ const c3=blankCycle();Object.assign(c3,{date:'2026-11-12',sr:['Put three events in order','Sequencing strip with Velcro pictures; AAC; first-then board for some',4,'The pupil who uses AAC','Whether three events is too many for some pupils'],
+  pre:'Sequencing strip ready for every pupil. First-then boards on standby.',tried:'Three-picture sequencing strip after acting out',ev:[true,false,true,true,true],evnotes:'All 12 ordered two events. 9 of 12 ordered three.',voice:'Pupils chose their favourite event with a prop and showed it to a partner.',
+  post:['All 12 ordered two events; 9 of 12 ordered three','Three events works for most; three pupils need two events and a first-then board','We expected the AAC user to find it hardest, but they were fastest. What made the difference?','Keep the strip and share it with the Willows class team'],check:[true,true,true,true],level:'4',ec:[5,'Real evidence throughout','Yes: our assumption about the AAC user','Invite the Willows teacher to the next cycle']});
+ p.cycles.push(c2,c3);
+ p.review=['Every pupil can now show the order of two events, and 9 of 12 can order three, using actions, pictures or AAC.','Three pupils need a first-then board before moving to a three-step strip.','Acting out before choosing is now part of every story lesson plan.','The sequencing strip and the acting-out routine, at a staff briefing.'];
+ return p};
+const ensureDemo=()=>{let d=S.plans.find(x=>x.id==='demo-full');if(!d){d=demoFull();S.plans.push(d);save()}return d};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!Array.isArray(S.plans)||!S.plans.length)S={cur:null,plans:[sample()]};
 if(!S.plans.find(p=>p.id===S.cur))S.cur=S.plans[0].id;
@@ -520,7 +533,7 @@ function vReview(){return `<div class="card">${head(4,'End-of-term review','Revi
  <tr><th>4. Co-constructive</th><td>Both build ideas together. New approaches shape the next plan.</td></tr></tbody></table></div>`}
 
 function chart(){const s=document.querySelector('#chart svg');if(!s)return;const p=P();
- const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=p.cycles.length,L=24,R=12,T=10,B=26;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=p.cycles.length,L=34,R=32,T=10,B=26;
  const x=i=>n<2?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),y=v=>T+(5-v)*(H-T-B)/4;
  const line=(k,col)=>{const pts=p.cycles.map((c,i)=>[x(i),y(Number(k(c))||0),Number(k(c))]).filter(q=>q[2]>0);
   return `<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`).join('')};
@@ -558,7 +571,7 @@ $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else return;save();render()});
 $('planSel').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
 $('newPlan').addEventListener('click',()=>{const p=blankPlan('Plan '+(S.plans.filter(x=>!x.sample).length+1));S.plans.push(p);S.cur=p.id;save();if(location.hash==='#agreement')render();else location.hash='agreement';scrollTo(0,0)});
-window.addEventListener('hashchange',()=>{if(location.hash==='#start')return;render();const f=$('form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
+window.addEventListener('hashchange',()=>{if(location.hash==='#start'||location.hash==='#demo')return;render();const f=$('form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
 
 const dlg=$('dlg');
 const open=(t,p,txt,imp)=>{$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgTxt').value=txt;$('dlgImport').hidden=!imp;$('dlgMsg').textContent='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
@@ -603,8 +616,10 @@ function buildSplash(){const p=P(),st=secStatus(p);
  else{goTo='review';$('spGoTxt').textContent='View the review'}
  $('spPick').innerHTML=S.plans.length>1?`<div class="sp-pick"><label for="spSel">Open a different plan</label><select id="spSel">${S.plans.map(x=>`<option value="${esc(x.id)}" ${x.id===S.cur?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:'';}
 function openStart(){buildSplash();sp.classList.remove('gone');sp.hidden=false;sp.scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>{try{$('splashGo').focus({preventScroll:true,focusVisible:false})}catch(e){}},50)}
-if(!location.hash||location.hash==='#start')openStart();
-addEventListener('hashchange',()=>{if(location.hash==='#start')openStart()});
+const openDemo=()=>{const d=ensureDemo();S.cur=d.id;save();render();openStart()};
+if(location.hash==='#demo')openDemo();else if(!location.hash||location.hash==='#start')openStart();
+addEventListener('hashchange',()=>{if(location.hash==='#start')openStart();else if(location.hash==='#demo')openDemo()});
+$('spDemo').addEventListener('click',()=>{const d=ensureDemo();S.cur=d.id;save();render();buildSplash();$('splashGo').focus({preventScroll:true,focusVisible:false})});
 function enter(to){if(sp.hidden||sp.classList.contains('gone'))return;try{sessionStorage.setItem('coachingSplash','1')}catch(e){}
  sp.classList.add('gone');document.body.style.overflow='';document.body.classList.add('entering');
  setTimeout(()=>{sp.hidden=true;document.body.classList.remove('entering')},900);
